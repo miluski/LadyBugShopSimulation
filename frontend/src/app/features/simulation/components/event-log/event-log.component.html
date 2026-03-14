@@ -1,0 +1,17 @@
+<div class="log-panel">
+  <div class="log-toolbar">
+    <span class="log-title">📋 Rejestr zdarzeń</span>
+    <span class="log-count">{{ entries.length }} wpisów</span>
+    <button class="btn-clear" (click)="clear()">Wyczyść</button>
+  </div>
+  <div class="log-container" #logContainer (scroll)="onScroll($event)">
+    <div *ngFor="let entry of entries" class="log-entry" [ngClass]="severityClass(entry.severity)">
+      <span class="log-time">{{ entry.simTimeFormatted }}</span>
+      <span class="log-icon">{{ severityIcon(entry.severity) }}</span>
+      <span class="log-msg">{{ entry.message }}</span>
+    </div>
+    <div *ngIf="entries.length === 0" class="log-empty">
+      Brak wpisów – uruchom symulację
+    </div>
+  </div>
+</div>

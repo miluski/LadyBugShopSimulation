@@ -1,0 +1,153 @@
+<div class="controls-panel">
+  <div class="controls-header">
+    <span class="ctrl-title">⚙ Konfiguracja symulacji</span>
+    <button class="btn-toggle" (click)="showAdvanced = !showAdvanced">
+      {{ showAdvanced ? '▲ Ukryj zaawansowane' : '▼ Pokaż zaawansowane' }}
+    </button>
+  </div>
+
+  <div class="params-basic">
+    <div class="param-row">
+      <label for="simulationDuration">Czas symulacji (min):</label>
+      <input
+        id="simulationDuration"
+        type="number"
+        [(ngModel)]="settings.simulationDuration"
+        min="60"
+        max="720"
+        step="60"
+      />
+      <span class="hint">480 = 8 godzin</span>
+    </div>
+    <div class="param-row">
+      <label for="regularLanes">Kasy tradycyjne:</label>
+      <input id="regularLanes" type="number" [(ngModel)]="settings.regularLanes" min="1" max="8" />
+    </div>
+    <div class="param-row">
+      <label for="selfServiceLanes">Kasy samoobsługowe:</label>
+      <input
+        id="selfServiceLanes"
+        type="number"
+        [(ngModel)]="settings.selfServiceLanes"
+        min="0"
+        max="8"
+      />
+    </div>
+    <div class="param-row">
+      <label for="replaySpeedFactor">Prędkość odtwarzania (×):</label>
+      <input
+        id="replaySpeedFactor"
+        type="number"
+        [(ngModel)]="settings.replaySpeedFactor"
+        min="1"
+        max="80"
+        step="1"
+      />
+      <span class="hint">4–8× dla czytelnej animacji ruchu i pomocy pracownika</span>
+    </div>
+    <div class="param-row">
+      <label for="randomSeed">Seed losowości (0 = losowy):</label>
+      <input id="randomSeed" type="number" [(ngModel)]="settings.randomSeed" min="0" />
+    </div>
+  </div>
+
+  <div class="params-advanced" *ngIf="showAdvanced">
+    <div class="adv-header">Prawdopodobieństwa zakłóceń</div>
+    <div class="param-row">
+      <label for="probCashRegisterFailure">Awaria kasy (% / godz.):</label>
+      <input
+        id="probCashRegisterFailure"
+        type="number"
+        [(ngModel)]="settings.probCashRegisterFailure"
+        min="0"
+        max="20"
+        step="0.5"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probScanFailure">Brak skanowania (% / klienta):</label>
+      <input
+        id="probScanFailure"
+        type="number"
+        [(ngModel)]="settings.probScanFailure"
+        min="0"
+        max="30"
+        step="0.5"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probAlcoholApproval">Zatwierdzenie alkoholu (%):</label>
+      <input
+        id="probAlcoholApproval"
+        type="number"
+        [(ngModel)]="settings.probAlcoholApproval"
+        min="0"
+        max="100"
+        step="1"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probBreadCode">Kod bułki/pieczywa (%):</label>
+      <input
+        id="probBreadCode"
+        type="number"
+        [(ngModel)]="settings.probBreadCode"
+        min="0"
+        max="30"
+        step="1"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probNoChange">Brak reszty (% gotówkowych):</label>
+      <input
+        id="probNoChange"
+        type="number"
+        [(ngModel)]="settings.probNoChange"
+        min="0"
+        max="20"
+        step="0.5"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probTerminalFailure">Awaria terminala (% / godz.):</label>
+      <input
+        id="probTerminalFailure"
+        type="number"
+        [(ngModel)]="settings.probTerminalFailure"
+        min="0"
+        max="10"
+        step="0.1"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probPriceCheck">Sprawdzenie ceny (%):</label>
+      <input
+        id="probPriceCheck"
+        type="number"
+        [(ngModel)]="settings.probPriceCheck"
+        min="0"
+        max="20"
+        step="1"
+      />
+    </div>
+    <div class="param-row">
+      <label for="probEmployeeAssistance">Pomoc pracownika – samoobsł. (%):</label>
+      <input
+        id="probEmployeeAssistance"
+        type="number"
+        [(ngModel)]="settings.probEmployeeAssistance"
+        min="0"
+        max="30"
+        step="1"
+      />
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn-main" [class.running]="isRunning" (click)="onToggleSimulation()">
+      {{ toggleLabel }}
+    </button>
+    <button class="btn-random" (click)="randomize()">🎲 Losuj parametry</button>
+    <button class="btn-reset" (click)="reset()">↺ Resetuj</button>
+  </div>
+</div>

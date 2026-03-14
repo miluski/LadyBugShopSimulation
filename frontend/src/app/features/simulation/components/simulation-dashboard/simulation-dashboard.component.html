@@ -1,0 +1,67 @@
+<div class="dashboard">
+  <div class="phase-banner" [class]="'phase-' + phase.toLowerCase()">
+    <span *ngIf="phase === 'IDLE'">🛒 Biedronka – Symulacja gotowa do uruchomienia</span>
+    <span *ngIf="phase === 'COMPUTING'"
+      >⚙ Obliczanie symulacji... {{ snapshot ? 'podgląd ' + snapshot.simTimeFormatted : '' }} ·
+      klatka {{ frameCounter }}</span
+    >
+    <div *ngIf="phase === 'REPLAYING'" class="phase-replay-row">
+      <span
+        >▶ Odtwarzanie animacji {{ replayPercent }}% – {{ snapshot?.simTimeFormatted }} · klatka
+        {{ frameCounter }}</span
+      >
+      <div class="speed-control-wrap">
+        <label class="speed-control" for="headerReplaySpeed"
+          >Prędkość {{ replaySpeedFactor }}×</label
+        >
+        <select
+          id="headerReplaySpeed"
+          [ngModel]="replaySpeedFactor"
+          (ngModelChange)="onReplaySpeedChange($event)"
+        >
+          <option *ngFor="let speed of replaySpeedOptions" [ngValue]="speed">{{ speed }}</option>
+        </select>
+      </div>
+    </div>
+    <span *ngIf="phase === 'COMPLETED'">✅ Symulacja zakończona</span>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <app-controls
+        [isRunning]="isRunning"
+        (startSim)="onStart($event)"
+        (stopSim)="onStop()"
+        (settingsChange)="onSettingsChange($event)"
+      ></app-controls>
+    </aside>
+
+    <main class="main-area">
+      <div class="store-view">
+        <div class="store-progress" *ngIf="phase !== 'IDLE'">
+          <span *ngIf="phase === 'COMPUTING'"
+            >⚙ Obliczanie: {{ snapshot?.simTimeFormatted || '—' }} · klatka {{ frameCounter }}</span
+          >
+          <span *ngIf="phase === 'REPLAYING'">
+            ▶ Odtwarzanie: {{ replayPercent }}% · {{ snapshot?.simTimeFormatted || '—' }} · klatka
+            {{ frameCounter }}
+          </span>
+          <span *ngIf="phase === 'COMPLETED'">✅ Symulacja zakończona</span>
+        </div>
+        <app-animated-store
+          [snapshot]="snapshot"
+          [regularLanePreviewCount]="previewSettings.regularLanes"
+          [selfServiceLanePreviewCount]="previewSettings.selfServiceLanes"
+        ></app-animated-store>
+      </div>
+
+      <div class="log-view">
+        <app-event-log [entries]="logEntries"></app-event-log>
+      </div>
+    </main>
+  </div>
+
+  <div *ngIf="isCompleted" class="stats-section">
+    <app-statistics [result]="result"></app-statistics>
+  </div>
+</div>

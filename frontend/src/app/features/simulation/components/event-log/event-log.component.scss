@@ -1,0 +1,129 @@
+.log-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  border: 1px solid #e2e8f0;
+}
+
+.log-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #fff7cc 0%, #fef08a 100%);
+  border-bottom: 1px solid #eab308;
+}
+
+.log-title {
+  color: #7a2e00;
+  font-size: 0.85rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.log-count {
+  font-size: 0.75rem;
+  color: #92400e;
+}
+
+.btn-clear {
+  background: #ffffff;
+  color: #7a2e00;
+  border: 1px solid #f59e0b;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background: #fef3c7;
+  }
+}
+
+.log-container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 56px 18px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  border-left: 3px solid transparent;
+
+  &.log-info {
+    color: #334155;
+    border-left-color: #94a3b8;
+  }
+  &.log-warn {
+    color: #92400e;
+    border-left-color: #f59e0b;
+    background: #fef3c7;
+  }
+  &.log-error {
+    color: #991b1b;
+    border-left-color: #ef4444;
+    background: #fee2e2;
+  }
+  &:hover {
+    background: rgba(148, 163, 184, 0.1);
+  }
+}
+
+.log-time {
+  color: #64748b;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+.log-icon {
+  text-align: center;
+}
+.log-msg {
+  word-break: break-word;
+}
+
+.log-empty {
+  text-align: center;
+  padding: 34px;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  .log-toolbar {
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .log-title {
+    width: 100%;
+  }
+
+  .log-entry {
+    grid-template-columns: 48px 16px 1fr;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  .log-time {
+    font-size: 0.68rem;
+  }
+}

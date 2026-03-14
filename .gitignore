@@ -1,0 +1,42 @@
+.env
+certs/
+
+# Java / Spring Boot
+backend/target/
+backend/.flattened-pom.xml
+backend/*.log
+backend/.idea/
+backend/*.iml
+
+# Angular / TypeScript
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.sass-cache/
+frontend/coverage/
+frontend/*.log
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+frontend/.idea/
+frontend/*.iml
+
+# IDE / Editor
+.vscode/
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

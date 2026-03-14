@@ -1,0 +1,148 @@
+<div class="stats-panel" *ngIf="result">
+  <div class="kpi-grid">
+    <div class="kpi-card blue">
+      <div class="kpi-icon">🚶</div>
+      <div class="kpi-val">{{ result.totalCustomersServed }}</div>
+      <div class="kpi-lbl">Obsłużonych klientów</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-icon">⏱</div>
+      <div class="kpi-val">{{ result.avgWaitTimeMin | number: '1.1-1' }} min</div>
+      <div class="kpi-lbl">Średni czas oczekiwania</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-icon">🕐</div>
+      <div class="kpi-val">{{ result.maxWaitTimeMin | number: '1.1-1' }} min</div>
+      <div class="kpi-lbl">Maks. czas oczekiwania</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-icon">🔧</div>
+      <div class="kpi-val">{{ result.avgServiceTimeMin | number: '1.1-1' }} min</div>
+      <div class="kpi-lbl">Średni czas obsługi</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-icon">⚠</div>
+      <div class="kpi-val">{{ result.totalDisruptions }}</div>
+      <div class="kpi-lbl">Łączne zakłócenia</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-icon">📊</div>
+      <div class="kpi-val">{{ result.correlationItemsVsServiceTime | number: '1.2-2' }}</div>
+      <div class="kpi-lbl">Korelacja art.↔obsługa</div>
+    </div>
+  </div>
+
+  <div class="std-row">
+    <div class="std-item">
+      <span class="std-lbl">σ oczekiwanie:</span>
+      <span class="std-val">{{ result.stdDevWaitTimeMin | number: '1.2-2' }} min</span>
+    </div>
+    <div class="std-item">
+      <span class="std-lbl">σ obsługa:</span>
+      <span class="std-val">{{ result.stdDevServiceTimeMin | number: '1.2-2' }} min</span>
+    </div>
+    <div class="std-item">
+      <span class="std-lbl">Min. oczekiwanie:</span>
+      <span class="std-val">{{ result.minWaitTimeMin | number: '1.2-2' }} min</span>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-box">
+      <div class="wait-scale-selector">
+        <label>
+          <input
+            type="radio"
+            name="waitScale"
+            [checked]="waitScaleMode === 'auto'"
+            (change)="setWaitScale('auto')"
+          />
+          Skala 2 min
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="waitScale"
+            [checked]="waitScaleMode === 'fine'"
+            (change)="setWaitScale('fine')"
+          />
+          Skala 1 min
+        </label>
+      </div>
+      <canvas
+        baseChart
+        [data]="waitHistogramData"
+        [options]="waitHistogramOptions"
+        type="bar"
+      ></canvas>
+    </div>
+    <div class="chart-box">
+      <canvas baseChart [data]="throughputData" [options]="throughputOptions" type="line"></canvas>
+    </div>
+    <div class="chart-box chart-disruptions">
+      <canvas
+        baseChart
+        [data]="disruptionData"
+        [options]="disruptionOptions"
+        type="doughnut"
+      ></canvas>
+    </div>
+    <div class="chart-box chart-utilization">
+      <canvas baseChart [data]="utilizationData" [options]="utilizationOptions" type="bar"></canvas>
+    </div>
+  </div>
+
+  <div class="lane-table-section">
+    <h3>Statystyki stanowisk</h3>
+    <table class="lane-table">
+      <thead>
+        <tr>
+          <th>Stanowisko</th>
+          <th>Typ</th>
+          <th>Obsłużonych</th>
+          <th>Śr. czas obsługi</th>
+          <th>Wykorzystanie</th>
+          <th>Zakłócenia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ls of result.laneStats">
+          <td>{{ ls.name }}</td>
+          <td>
+            <span
+              class="badge"
+              [class.badge-regular]="ls.type === 'REGULAR'"
+              [class.badge-self]="ls.type === 'SELF_SERVICE'"
+            >
+              {{ ls.type === 'REGULAR' ? 'Tradycyjna' : 'Samoobsługowa' }}
+            </span>
+          </td>
+          <td>{{ ls.customersServed }}</td>
+          <td>{{ ls.avgServiceTime | number: '1.1-1' }} min</td>
+          <td>
+            <div class="util-bar">
+              <div
+                class="util-fill"
+                [style.width.%]="ls.utilization * 100"
+                [class.high]="ls.utilization > 0.8"
+              ></div>
+              <span>{{ ls.utilization * 100 | number: '1.0-0' }}%</span>
+            </div>
+          </td>
+          <td>{{ ls.disruptionCount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="recommendations" *ngIf="result.recommendations.length">
+    <h3>💡 Rekomendacje</h3>
+    <ul>
+      <li *ngFor="let r of result.recommendations">{{ r }}</li>
+    </ul>
+  </div>
+</div>
+
+<div class="no-result" *ngIf="!result">
+  <span>Uruchom symulację, aby zobaczyć statystyki</span>
+</div>

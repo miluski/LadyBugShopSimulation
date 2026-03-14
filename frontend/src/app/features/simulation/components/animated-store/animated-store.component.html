@@ -1,0 +1,133 @@
+<div class="store-wrapper">
+  <div class="store-header">
+    <span class="store-logo">🛒 Biedronka</span>
+    <span class="store-address">ul. Karczówkowska, Kielce</span>
+    <span class="store-time" *ngIf="snapshot">⏱ {{ snapshot.simTimeFormatted }}</span>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-pill">
+      <span class="stat-icon">🚶</span>
+      <span class="stat-val">{{ snapshot?.totalArrived ?? 0 }}</span>
+      <span class="stat-lbl">Przybyłych</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-icon">✅</span>
+      <span class="stat-val">{{ snapshot?.totalServed ?? 0 }}</span>
+      <span class="stat-lbl">Obsłużonych</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-icon">🔄</span>
+      <span class="stat-val">{{ snapshot?.totalInQueue ?? 0 }}</span>
+      <span class="stat-lbl">W kolejce</span>
+    </div>
+  </div>
+
+  <div class="store-floor">
+    <div class="entrance-gate">Wejście</div>
+    <div class="exit-gate">Wyjście</div>
+
+    <div class="aisles-grid">
+      <div class="aisle" *ngFor="let label of aisleLabels; let i = index">
+        <span class="aisle-label">{{ label }}</span>
+        <div class="shelf-products">
+          <span class="product-pill" *ngFor="let product of aisleProducts[i]">{{ product }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="walkway">Alejka główna</div>
+
+    <div class="zone-label regular-label">🧾 Kasy tradycyjne ({{ regularLanes.length }})</div>
+    <div class="lanes-row regular-row">
+      <div
+        *ngFor="let lane of regularLanes"
+        class="lane-card"
+        [class.idle-card]="!snapshot"
+        [ngClass]="statusClass(lane.status)"
+      >
+        <div class="lane-name">{{ lane.name }}</div>
+        <div class="lane-queue">Kolejka: {{ snapshot ? lane.queueLength : '—' }}</div>
+        <div class="worker-token" *ngIf="snapshot">👩‍💼</div>
+        <div class="disruption-badge" *ngIf="lane.disruptionLabel">
+          ⚠ {{ lane.disruptionLabel }}
+        </div>
+        <div class="lane-stats" *ngIf="snapshot">
+          ✓ {{ lane.customersServed }} | {{ lane.utilization * 100 | number: '1.0-0' }}%
+        </div>
+        <div class="lane-stats" *ngIf="!snapshot">Gotowa do uruchomienia</div>
+      </div>
+    </div>
+
+    <div class="zone-divider self-label">🤖 Kasy samoobsługowe ({{ selfServiceLanes.length }})</div>
+    <div class="lanes-row self-row">
+      <div
+        *ngFor="let lane of selfServiceLanes"
+        class="lane-card self"
+        [class.idle-card]="!snapshot"
+        [ngClass]="statusClass(lane.status)"
+      >
+        <div class="lane-name">{{ lane.name }}</div>
+        <div class="lane-queue">Kolejka: {{ snapshot ? lane.queueLength : '—' }}</div>
+        <div class="worker-token self-worker" *ngIf="snapshot">🤖</div>
+        <div class="disruption-badge" *ngIf="lane.disruptionLabel">
+          ⚠ {{ lane.disruptionLabel }}
+        </div>
+        <div class="lane-stats" *ngIf="snapshot">
+          ✓ {{ lane.customersServed }} | {{ lane.utilization * 100 | number: '1.0-0' }}%
+        </div>
+        <div class="lane-stats" *ngIf="!snapshot">Tryb gotowości</div>
+      </div>
+    </div>
+
+    <div class="customers-layer">
+      <div
+        *ngFor="let c of customers; trackBy: trackByCustomerId"
+        class="customer-token"
+        [class.entering]="c.visualStatus === 'ENTERING' || c.visualStatus === 'ENTERING_TO_AISLE'"
+        [class.shopping]="isShoppingVisualStatus(c.visualStatus)"
+        [class.to-cashier]="c.visualStatus === 'TO_CASHIER'"
+        [class.in-queue]="c.visualStatus === 'IN_QUEUE'"
+        [class.waiting-assistance]="c.visualStatus === 'WAITING_ASSISTANCE'"
+        [class.paying]="c.visualStatus === 'PAYING'"
+        [class.leaving]="c.visualStatus === 'LEAVING'"
+        [style.left.%]="c.x"
+        [style.top.%]="c.y"
+      >
+        <span
+          class="stage-label"
+          *ngIf="c.stageLabel"
+          style="font-size: 0.67rem; padding: 2px 6px; background: #fff; border: 1px solid #94a3b8"
+          >{{ c.stageLabel }}</span
+        >
+        <span class="person-icon">{{ personIcon(c.state.customerId) }}</span>
+        <span class="item-icon" *ngIf="c.visualStatus === 'WAITING_ASSISTANCE'">🧑‍💼</span>
+        <span class="item-icon" *ngIf="c.state.itemCount > 0">{{
+          itemIcon(c.state.itemCount)
+        }}</span>
+      </div>
+    </div>
+
+    <div class="customers-layer">
+      <div
+        *ngFor="let w of workers; trackBy: trackByWorkerId"
+        class="customer-token"
+        style="opacity: 0.95"
+        [style.left.%]="w.x"
+        [style.top.%]="w.y"
+      >
+        <span
+          class="stage-label"
+          style="
+            font-size: 0.64rem;
+            padding: 2px 5px;
+            background: #fff7cc;
+            border: 1px solid #f59e0b;
+          "
+          >{{ w.label }}</span
+        >
+        <span class="person-icon">{{ w.emoji }}</span>
+      </div>
+    </div>
+  </div>
+</div>
